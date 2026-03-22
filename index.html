@@ -42,9 +42,20 @@
   .header h1 {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 20px;
-    color: var(--accent);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
+  }
+
+  .header h1 a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .header h1 a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .header p { color: var(--muted); font-size: 13px; }
@@ -88,10 +99,8 @@
 
   .key-insight strong { color: var(--accent); }
 
-  /* SEARCH BAR */
-  .search-bar {
-    margin-bottom: 28px;
-  }
+  /* SEARCH */
+  .search-bar { margin-bottom: 28px; }
 
   .search-label {
     font-family: 'IBM Plex Mono', monospace;
@@ -140,7 +149,6 @@
   }
 
   .state-select:focus { border-color: var(--accent); }
-
   .state-select option { background: #1a1d22; }
 
   .clear-btn {
@@ -167,7 +175,6 @@
 
   .results-count span { color: var(--accent); }
 
-  /* NO RESULTS */
   .no-results {
     display: none;
     padding: 32px;
@@ -219,7 +226,7 @@
     padding: 12px 16px;
     background: var(--surface);
     border: 1px solid var(--border);
-    transition: border-color 0.15s, opacity 0.15s;
+    transition: border-color 0.15s;
   }
 
   .member-row.hidden { display: none; }
@@ -310,6 +317,142 @@
   .footer-note strong { color: var(--text); }
   .footer-note a { color: var(--accent2); }
 
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #14171c;
+    border: 1px solid #2e3540;
+    border-top: 3px solid var(--accent);
+    max-width: 560px;
+    width: 100%;
+    padding: 28px;
+    position: relative;
+    animation: modalIn 0.15s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  .modal-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .modal-district {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .modal-instructions {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .modal-instructions strong { color: var(--text); }
+
+  .modal-message {
+    background: #0d0f12;
+    border: 1px solid #2e3540;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .modal-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: opacity 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .modal-btn:hover { opacity: 0.8; }
+
+  .modal-btn-copy {
+    background: #081a10;
+    color: var(--green);
+    border-color: #0f3020;
+  }
+
+  .modal-btn-form {
+    background: #1a1508;
+    color: var(--accent);
+    border-color: #3a2e10;
+  }
+
+  .copied-msg {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .copied-msg.show { display: flex; }
+
   @media (max-width: 600px) {
     .member-row { grid-template-columns: 1fr; }
     .tier-note { display: none; }
@@ -318,8 +461,29 @@
 </head>
 <body>
 
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-label">Contact Template</div>
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-district" id="modalDistrict"></div>
+    <div class="modal-instructions">
+      <strong>Step 1:</strong> Copy the message below.<br>
+      <strong>Step 2:</strong> Click "Open Contact Form" and paste it in.<br>
+      <strong>Step 3:</strong> Enter your zip code if prompted and submit.
+    </div>
+    <div class="modal-message" id="modalMessage"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-copy" onclick="copyMessage()">⎘ Copy Message</button>
+      <a class="modal-btn modal-btn-form" id="modalFormLink" href="#" target="_blank">↗ Open Contact Form</a>
+      <span class="copied-msg" id="copiedMsg">✓ Copied!</span>
+    </div>
+  </div>
+</div>
+
 <div class="header">
-  <h1>H.R. 3045 — OUTREACH TARGET LIST</h1>
+  <h1><a href="https://www.congress.gov/bill/119th-congress/house-bill/3045/all-info" target="_blank">H.R. 3045 — CO-SPONSOR OUTREACH LIST ↗</a></h1>
   <p>West Bank Violence Prevention Act of 2025 · Democrats not yet co-sponsoring · March 2026</p>
 </div>
 
@@ -335,7 +499,6 @@
   <strong>⚡ Critical finding:</strong> AOC, Ilhan Omar, Rashida Tlaib, Pramila Jayapal, Delia Ramirez, Ayanna Pressley, Greg Casar, Summer Lee, and Chuy Garcia are all on <strong>Block the Bombs (H.R. 3565)</strong> but NOT on H.R. 3045. They're already committed to Palestinian accountability. The pitch is simple: <strong>"Co-sponsor both. They are not mutually exclusive."</strong>
 </div>
 
-<!-- SEARCH BAR -->
 <div class="search-bar">
   <span class="search-label">🔍 Find your representative</span>
   <div class="search-controls">
@@ -379,7 +542,7 @@
         <div class="member-meta">MI-12 · Detroit</div>
         <div><span class="state-badge">MI</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://tlaib.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Rashida Tlaib', 'MI-12 · Detroit', 'https://tlaib.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RashidaTlaib" target="_blank">𝕏 @RashidaTlaib</a>
         </div>
       </div>
@@ -396,7 +559,7 @@
         <div class="member-meta">MN-05 · Minneapolis</div>
         <div><span class="state-badge">MN</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://omar.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Ilhan Omar', 'MN-05 · Minneapolis', 'https://omar.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/IlhanMN" target="_blank">𝕏 @IlhanMN</a>
         </div>
       </div>
@@ -413,7 +576,7 @@
         <div class="member-meta">NY-14 · New York City</div>
         <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://ocasio-cortez.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Alexandria Ocasio-Cortez', 'NY-14 · New York City', 'https://ocasio-cortez.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/AOC" target="_blank">𝕏 @AOC</a>
         </div>
       </div>
@@ -430,7 +593,7 @@
         <div class="member-meta">MA-07 · Boston</div>
         <div><span class="state-badge">MA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://pressley.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Ayanna Pressley', 'MA-07 · Boston', 'https://pressley.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/AyannaPressley" target="_blank">𝕏 @AyannaPressley</a>
         </div>
       </div>
@@ -447,7 +610,7 @@
         <div class="member-meta">WA-07 · Seattle</div>
         <div><span class="state-badge">WA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://jayapal.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Pramila Jayapal', 'WA-07 · Seattle', 'https://jayapal.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/PramilaJayapal" target="_blank">𝕏 @PramilaJayapal</a>
         </div>
       </div>
@@ -463,7 +626,7 @@
         <div class="member-meta">IL-03 · Chicago</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://ramirez.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Delia Ramirez', 'IL-03 · Chicago', 'https://ramirez.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepDeliaCRamirez" target="_blank">𝕏 @RepDeliaCRamirez</a>
         </div>
       </div>
@@ -480,7 +643,7 @@
         <div class="member-meta">TX-35 · Austin/San Antonio</div>
         <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://casar.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Greg Casar', 'TX-35 · Austin/San Antonio', 'https://casar.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/GregCasar" target="_blank">𝕏 @GregCasar</a>
         </div>
       </div>
@@ -497,7 +660,7 @@
         <div class="member-meta">PA-12 · Pittsburgh</div>
         <div><span class="state-badge">PA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://summerlee.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Summer Lee', 'PA-12 · Pittsburgh', 'https://summerlee.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepSummerLee" target="_blank">𝕏 @RepSummerLee</a>
         </div>
       </div>
@@ -514,14 +677,14 @@
         <div class="member-meta">IL-04 · Chicago</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://chuygarcia.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Jesús &quot;Chuy&quot; Garcia', 'IL-04 · Chicago', 'https://chuygarcia.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepChuyGarcia" target="_blank">𝕏 @RepChuyGarcia</a>
         </div>
       </div>
       <div>
         <div><span class="member-tag tag-btb">Block the Bombs</span></div>
       </div>
-      <div class="pitch">Strong civil rights and human rights record. The settler violence framing resonates with communities who understand state-sanctioned impunity. Easy ask.</div>
+      <div class="pitch">Strong civil rights and human rights record. Settler violence framing resonates with communities who understand state-sanctioned impunity. Easy ask.</div>
     </div>
 
     <div class="member-row" data-name="Jonathan Jackson" data-state="IL">
@@ -530,7 +693,7 @@
         <div class="member-meta">IL-01 · Chicago</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://jonathanjackson.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Jonathan Jackson', 'IL-01 · Chicago', 'https://jonathanjackson.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepJJackson" target="_blank">𝕏 @RepJJackson</a>
         </div>
       </div>
@@ -546,7 +709,7 @@
         <div class="member-meta">TX-09 · Houston</div>
         <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://algreen.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Al Green', 'TX-09 · Houston', 'https://algreen.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepAlGreen" target="_blank">𝕏 @RepAlGreen</a>
         </div>
       </div>
@@ -562,7 +725,7 @@
         <div class="member-meta">IL-07 · Chicago</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://dannydavis.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Danny Davis', 'IL-07 · Chicago', 'https://dannydavis.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepDannyDavis" target="_blank">𝕏 @RepDannyDavis</a>
         </div>
       </div>
@@ -578,7 +741,7 @@
         <div class="member-meta">NC-12 · Charlotte</div>
         <div><span class="state-badge">NC</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://adams.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Alma Adams', 'NC-12 · Charlotte', 'https://adams.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepAdams" target="_blank">𝕏 @RepAdams</a>
         </div>
       </div>
@@ -606,7 +769,7 @@
         <div class="member-meta">NY-08 · Brooklyn<br>Minority Leader</div>
         <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://jeffries.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Hakeem Jeffries', 'NY-08 · Brooklyn · Minority Leader', 'https://jeffries.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepJeffries" target="_blank">𝕏 @RepJeffries</a>
         </div>
       </div>
@@ -620,7 +783,7 @@
         <div class="member-meta">CA-36 · Los Angeles<br>Caucus Vice Chair</div>
         <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://lieu.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Ted Lieu', 'CA-36 · Los Angeles · Caucus Vice Chair', 'https://lieu.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/TedLieu" target="_blank">𝕏 @TedLieu</a>
         </div>
       </div>
@@ -634,7 +797,7 @@
         <div class="member-meta">CA-33 · San Bernardino<br>Caucus Chair</div>
         <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://aguilar.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Pete Aguilar', 'CA-33 · San Bernardino · Caucus Chair', 'https://aguilar.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepPeteAguilar" target="_blank">𝕏 @RepPeteAguilar</a>
         </div>
       </div>
@@ -648,7 +811,7 @@
         <div class="member-meta">AZ-04 · Phoenix</div>
         <div><span class="state-badge">AZ</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://stanton.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Greg Stanton', 'AZ-04 · Phoenix', 'https://stanton.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepGregStanton" target="_blank">𝕏 @RepGregStanton</a>
         </div>
       </div>
@@ -662,7 +825,7 @@
         <div class="member-meta">AZ-07 · Tucson</div>
         <div><span class="state-badge">AZ</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://grijalva.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Adelita Grijalva', 'AZ-07 · Tucson', 'https://grijalva.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/AdeGrijalvaAZ" target="_blank">𝕏 @AdeGrijalvaAZ</a>
         </div>
       </div>
@@ -676,12 +839,12 @@
         <div class="member-meta">CA-14 · Bay Area</div>
         <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://swalwell.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Eric Swalwell', 'CA-14 · Bay Area', 'https://swalwell.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepSwalwell" target="_blank">𝕏 @RepSwalwell</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Moderate</span></div>
-      <div class="pitch">Vocal on accountability issues. The national security framing of H.R. 3045 — settler violence as a U.S. national security threat — is the right angle.</div>
+      <div class="pitch">Vocal on accountability issues. The national security framing of H.R. 3045 is the right angle for him.</div>
     </div>
 
     <div class="member-row" data-name="Lauren Underwood" data-state="IL">
@@ -690,12 +853,12 @@
         <div class="member-meta">IL-14 · Chicago suburbs</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://underwood.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Lauren Underwood', 'IL-14 · Chicago suburbs', 'https://underwood.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepUnderwood" target="_blank">𝕏 @RepUnderwood</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">Moderate from a competitive district. The settler violence framing is more defensible for her than a broad Israel bill. Worth the ask with the national security angle.</div>
+      <div class="pitch">Moderate from a competitive district. The settler violence framing is more defensible for her than a broad Israel bill.</div>
     </div>
 
     <div class="member-row" data-name="Christian Menefee" data-state="TX">
@@ -704,7 +867,7 @@
         <div class="member-meta">TX-18 · Houston</div>
         <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://menefee.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Christian Menefee', 'TX-18 · Houston', 'https://menefee.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepMenefee" target="_blank">𝕏 @RepMenefee</a>
         </div>
       </div>
@@ -718,7 +881,7 @@
         <div class="member-meta">AL-02 · Mobile</div>
         <div><span class="state-badge">AL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://figures.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Shomari Figures', 'AL-02 · Mobile', 'https://figures.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepFigures" target="_blank">𝕏 @RepFigures</a>
         </div>
       </div>
@@ -744,7 +907,7 @@
         <div class="member-meta">WA-03 · SW Washington</div>
         <div><span class="state-badge">WA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://gluesenkampperez.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Marie Gluesenkamp Perez', 'WA-03 · SW Washington', 'https://gluesenkampperez.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepMGP" target="_blank">𝕏 @RepMGP</a>
         </div>
       </div>
@@ -758,12 +921,12 @@
         <div class="member-meta">CA-09 · Central Valley</div>
         <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://harder.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Josh Harder', 'CA-09 · Central Valley', 'https://harder.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepJoshHarder" target="_blank">𝕏 @RepJoshHarder</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">Competitive seat, moderate positioning. National security and two-state solution framing is the only viable angle for members like him.</div>
+      <div class="pitch">Competitive seat, moderate positioning. National security and two-state solution framing is the only viable angle.</div>
     </div>
 
     <div class="member-row" data-name="Adam Gray" data-state="CA">
@@ -772,7 +935,7 @@
         <div class="member-meta">CA-13 · Merced</div>
         <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://adamgray.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Adam Gray', 'CA-13 · Merced', 'https://adamgray.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepAdamGray" target="_blank">𝕏 @RepAdamGray</a>
         </div>
       </div>
@@ -786,7 +949,7 @@
         <div class="member-meta">NJ-06 · New Jersey</div>
         <div><span class="state-badge">NJ</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://pallone.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Frank Pallone', 'NJ-06 · New Jersey', 'https://pallone.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/FrankPallone" target="_blank">𝕏 @FrankPallone</a>
         </div>
       </div>
@@ -812,7 +975,7 @@
         <div class="member-meta">NJ-05 · New Jersey</div>
         <div><span class="state-badge">NJ</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://gottheimer.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Josh Gottheimer', 'NJ-05 · New Jersey', 'https://gottheimer.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepGottheimer" target="_blank">𝕏 @RepGottheimer</a>
         </div>
       </div>
@@ -826,7 +989,7 @@
         <div class="member-meta">IL-10 · Chicago suburbs</div>
         <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://schneider.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Brad Schneider', 'IL-10 · Chicago suburbs', 'https://schneider.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepSchneider" target="_blank">𝕏 @RepSchneider</a>
         </div>
       </div>
@@ -840,7 +1003,7 @@
         <div class="member-meta">NY-15 · Bronx</div>
         <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://ritchietorres.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Ritchie Torres', 'NY-15 · Bronx', 'https://ritchietorres.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepRitchie" target="_blank">𝕏 @RepRitchie</a>
         </div>
       </div>
@@ -854,7 +1017,7 @@
         <div class="member-meta">TX-28 · Laredo</div>
         <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://cuellar.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Henry Cuellar', 'TX-28 · Laredo', 'https://cuellar.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepCuellar" target="_blank">𝕏 @RepCuellar</a>
         </div>
       </div>
@@ -868,7 +1031,7 @@
         <div class="member-meta">ME-02 · Rural Maine</div>
         <div><span class="state-badge">ME</span></div>
         <div class="contact-links">
-          <a class="btn btn-contact" href="https://golden.house.gov/contact" target="_blank">✉ Contact</a>
+          <button class="btn btn-contact" onclick="openModal('Jared Golden', 'ME-02 · Rural Maine', 'https://golden.house.gov/contact')">✉ Contact</button>
           <a class="btn btn-twitter" href="https://x.com/RepJaredGolden" target="_blank">𝕏 @RepJaredGolden</a>
         </div>
       </div>
@@ -880,10 +1043,57 @@
 </div>
 
 <div class="footer-note">
-  <strong>How to use this list:</strong> Start with Tier 1 — every member is already publicly committed to Palestinian accountability through Block the Bombs. The ask is simply "add H.R. 3045 too." Use the search bar above to find representatives by state or name. Always verify current co-sponsor status at <a href="https://www.congress.gov/bill/119th-congress/house-bill/3045/cosponsors" target="_blank">congress.gov</a> before outreach.
+  <strong>How to use this list:</strong> Start with Tier 1 — every member there is already publicly committed to Palestinian accountability. Use the search bar to find your rep by state or name. Click "Contact" to get a pre-written message you can copy and paste into their official contact form. Always verify current co-sponsor status at <a href="https://www.congress.gov/bill/119th-congress/house-bill/3045/cosponsors" target="_blank">congress.gov</a> before outreach.
 </div>
 
 <script>
+const MESSAGE_TEMPLATE = (name) =>
+`Dear Representative ${name},
+
+I am writing to urge you to co-sponsor H.R. 3045, the West Bank Violence Prevention Act of 2025.
+
+This bill would authorize mandatory sanctions on Israeli settlers who commit violence against Palestinian civilians in the occupied West Bank — including American citizens who have been killed. It currently has 130 co-sponsors but needs significantly more support to pass once the House majority shifts.
+
+Settler violence in the West Bank is escalating, and the United States has a direct role to play in stopping it. H.R. 3045 is a targeted, bipartisan-framed piece of legislation that would hold violent actors accountable while supporting the two-state solution that both parties have long endorsed.
+
+I urge you to add your name as a co-sponsor today. The legislation can be viewed in full at:
+https://www.congress.gov/bill/119th-congress/house-bill/3045/all-info
+
+Thank you for your time and service.`;
+
+function openModal(name, district, contactUrl) {
+  const cleanName = name.replace(/&quot;/g, '"');
+  document.getElementById('modalName').textContent = cleanName;
+  document.getElementById('modalDistrict').textContent = district;
+  document.getElementById('modalMessage').textContent = MESSAGE_TEMPLATE(cleanName.split(' ').slice(-1)[0]);
+  document.getElementById('modalFormLink').href = contactUrl;
+  document.getElementById('copiedMsg').classList.remove('show');
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function copyMessage() {
+  const text = document.getElementById('modalMessage').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const msg = document.getElementById('copiedMsg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 2500);
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
 function filterMembers() {
   const nameQuery = document.getElementById('nameSearch').value.toLowerCase().trim();
   const stateQuery = document.getElementById('stateFilter').value.toUpperCase();
@@ -904,18 +1114,15 @@ function filterMembers() {
     }
   });
 
-  // Update tier section visibility
-  ['tier1Section', 'tier2Section', 'tier3Section', 'tier4Section'].forEach(id => {
+  ['tier1Section','tier2Section','tier3Section','tier4Section'].forEach(id => {
     const section = document.getElementById(id);
-    const visibleRows = section.querySelectorAll('.member-row:not(.hidden)');
-    section.style.display = visibleRows.length === 0 ? 'none' : 'block';
+    const visible = section.querySelectorAll('.member-row:not(.hidden)');
+    section.style.display = visible.length === 0 ? 'none' : 'block';
   });
 
-  // Show/hide no results message
   const noResults = document.getElementById('noResults');
   noResults.style.display = visibleCount === 0 ? 'block' : 'none';
 
-  // Update count
   const countEl = document.getElementById('resultsCount');
   if (nameQuery || stateQuery) {
     countEl.innerHTML = `Showing <span>${visibleCount}</span> of <span>${rows.length}</span> representatives`;
