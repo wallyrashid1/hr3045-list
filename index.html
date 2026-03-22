@@ -14,14 +14,9 @@
     --accent: #c8a96e;
     --accent2: #6e9ec8;
     --green: #4caf7d;
-    --red: #c86e6e;
-    --yellow: #c8c46e;
     --text: #d4d8e0;
     --muted: #6b7280;
-    --tier1: #c8a96e;
-    --tier2: #6e9ec8;
-    --tier3: #9b8fc8;
-    --tier4: #6b7280;
+    --yellow: #c8c46e;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,7 +36,7 @@
   .header {
     border-left: 3px solid var(--accent);
     padding-left: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
 
   .header h1 {
@@ -56,12 +51,12 @@
 
   .stats-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 24px;
-    margin-bottom: 40px;
+    margin-bottom: 28px;
     padding: 16px 20px;
     background: var(--surface);
     border: 1px solid var(--border);
-    flex-wrap: wrap;
   }
 
   .stat { display: flex; flex-direction: column; gap: 2px; }
@@ -84,21 +79,114 @@
     background: #1a1508;
     border: 1px solid #3a2e10;
     border-left: 3px solid var(--accent);
-    padding: 16px 20px;
-    margin-bottom: 40px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
     font-size: 13px;
     color: #c8b87a;
+    line-height: 1.6;
   }
 
   .key-insight strong { color: var(--accent); }
 
-  .tier-section { margin-bottom: 36px; }
+  /* SEARCH BAR */
+  .search-bar {
+    margin-bottom: 28px;
+  }
+
+  .search-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .search-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+
+  .state-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    cursor: pointer;
+    min-width: 160px;
+    transition: border-color 0.15s;
+  }
+
+  .state-select:focus { border-color: var(--accent); }
+
+  .state-select option { background: #1a1d22; }
+
+  .clear-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 10px 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+
+  .clear-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .results-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 0;
+  }
+
+  .results-count span { color: var(--accent); }
+
+  /* NO RESULTS */
+  .no-results {
+    display: none;
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  /* TIER SECTIONS */
+  .tier-section { margin-bottom: 32px; }
 
   .tier-header {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
@@ -110,42 +198,54 @@
     padding: 3px 10px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .tier-1 .tier-badge { background: #2a1f08; color: var(--tier1); border: 1px solid #4a3510; }
-  .tier-2 .tier-badge { background: #081a2a; color: var(--tier2); border: 1px solid #103050; }
-  .tier-3 .tier-badge { background: #150d2a; color: var(--tier3); border: 1px solid #251545; }
-  .tier-4 .tier-badge { background: #151515; color: var(--tier4); border: 1px solid #252525; }
+  .tier-1 .tier-badge { background: #2a1f08; color: #c8a96e; border: 1px solid #4a3510; }
+  .tier-2 .tier-badge { background: #081a2a; color: #6e9ec8; border: 1px solid #103050; }
+  .tier-3 .tier-badge { background: #150d2a; color: #9b8fc8; border: 1px solid #251545; }
+  .tier-4 .tier-badge { background: #151515; color: #6b7280; border: 1px solid #252525; }
 
   .tier-title { font-size: 14px; font-weight: 600; color: var(--text); }
-  .tier-note { font-size: 12px; color: var(--muted); margin-left: auto; font-style: italic; }
+  .tier-note { font-size: 12px; color: var(--muted); margin-left: auto; font-style: italic; white-space: nowrap; }
 
   .member-grid { display: flex; flex-direction: column; gap: 8px; }
 
   .member-row {
     display: grid;
-    grid-template-columns: 220px 120px 1fr;
+    grid-template-columns: 220px 130px 1fr;
     align-items: start;
     gap: 16px;
     padding: 12px 16px;
     background: var(--surface);
     border: 1px solid var(--border);
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, opacity 0.15s;
   }
 
+  .member-row.hidden { display: none; }
   .member-row:hover { border-color: #2e3540; }
 
-  .member-name {
-    font-weight: 600;
-    color: var(--text);
-    font-size: 13px;
-  }
+  .member-name { font-weight: 600; color: var(--text); font-size: 13px; }
 
-  .member-district {
+  .member-meta {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     color: var(--muted);
     margin-top: 2px;
+    line-height: 1.6;
+  }
+
+  .state-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    background: #1a2030;
+    color: var(--accent2);
+    border: 1px solid #2a3550;
+    margin-top: 3px;
+    letter-spacing: 0.05em;
   }
 
   .contact-links {
@@ -171,18 +271,8 @@
   }
 
   .btn:hover { opacity: 0.75; }
-
-  .btn-contact {
-    background: #081a10;
-    color: var(--green);
-    border-color: #0f3020;
-  }
-
-  .btn-twitter {
-    background: #080f1a;
-    color: #6e9ec8;
-    border-color: #0f2040;
-  }
+  .btn-contact { background: #081a10; color: var(--green); border-color: #0f3020; }
+  .btn-twitter { background: #080f1a; color: #6e9ec8; border-color: #0f2040; }
 
   .member-tag {
     font-size: 10px;
@@ -193,36 +283,19 @@
     text-transform: uppercase;
     white-space: nowrap;
     display: inline-block;
+    margin-bottom: 3px;
   }
 
   .tag-btb { background: #1a0808; color: #c86e6e; border: 1px solid #3a1010; }
-  .tag-squad { background: #1a0d1a; color: #c86ec8; border: 1px solid #3a1a3a; margin-top: 4px; }
-  .tag-lead { background: #081a2a; color: var(--tier2); border: 1px solid #103050; }
+  .tag-squad { background: #1a0d1a; color: #c86ec8; border: 1px solid #3a1a3a; }
+  .tag-lead { background: #081a2a; color: #6e9ec8; border: 1px solid #103050; }
   .tag-fa { background: #0a1a10; color: var(--green); border: 1px solid #0f3020; }
-  .tag-aipac { background: #151515; color: var(--muted); border: 1px solid #252525; }
+  .tag-aipac { background: #151515; color: #6b7280; border: 1px solid #252525; }
   .tag-swing { background: #1a1a08; color: var(--yellow); border: 1px solid #3a3010; }
   .tag-new { background: #0a1a0a; color: var(--green); border: 1px solid #0a3a0a; }
 
   .pitch { font-size: 12px; color: var(--muted); line-height: 1.5; }
   .pitch strong { color: var(--text); }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 32px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--muted);
-  }
 
   .footer-note {
     margin-top: 40px;
@@ -235,13 +308,19 @@
   }
 
   .footer-note strong { color: var(--text); }
+  .footer-note a { color: var(--accent2); }
+
+  @media (max-width: 600px) {
+    .member-row { grid-template-columns: 1fr; }
+    .tier-note { display: none; }
+  }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>H.R. 3045 — OUTREACH TARGET LIST</h1>
-  <p>West Bank Violence Prevention Act of 2025 · House Democrats not yet co-sponsoring · March 2026</p>
+  <p>West Bank Violence Prevention Act of 2025 · Democrats not yet co-sponsoring · March 2026</p>
 </div>
 
 <div class="stats-bar">
@@ -256,18 +335,37 @@
   <strong>⚡ Critical finding:</strong> AOC, Ilhan Omar, Rashida Tlaib, Pramila Jayapal, Delia Ramirez, Ayanna Pressley, Greg Casar, Summer Lee, and Chuy Garcia are all on <strong>Block the Bombs (H.R. 3565)</strong> but NOT on H.R. 3045. They're already committed to Palestinian accountability. The pitch is simple: <strong>"Co-sponsor both. They are not mutually exclusive."</strong>
 </div>
 
-<div class="legend">
-  <div class="legend-item"><span class="member-tag tag-btb">Block the Bombs</span> On H.R.3565 but not H.R.3045</div>
-  <div class="legend-item"><span class="member-tag tag-squad">Squad</span> Squad member</div>
-  <div class="legend-item"><span class="member-tag tag-lead">Leadership</span> Minority leadership</div>
-  <div class="legend-item"><span class="member-tag tag-fa">Foreign Affairs</span> On House Foreign Affairs Committee</div>
-  <div class="legend-item"><span class="member-tag tag-aipac">AIPAC-aligned</span> Historically votes with AIPAC</div>
-  <div class="legend-item"><span class="member-tag tag-swing">Swing District</span> Competitive seat</div>
-  <div class="legend-item"><span class="member-tag tag-new">Freshman</span> New member, 119th Congress</div>
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <span class="search-label">🔍 Find your representative</span>
+  <div class="search-controls">
+    <input class="search-input" id="nameSearch" type="text" placeholder="Search by name..." oninput="filterMembers()">
+    <select class="state-select" id="stateFilter" onchange="filterMembers()">
+      <option value="">All States</option>
+      <option value="AL">Alabama</option>
+      <option value="AZ">Arizona</option>
+      <option value="CA">California</option>
+      <option value="IL">Illinois</option>
+      <option value="MA">Massachusetts</option>
+      <option value="ME">Maine</option>
+      <option value="MI">Michigan</option>
+      <option value="MN">Minnesota</option>
+      <option value="NC">North Carolina</option>
+      <option value="NJ">New Jersey</option>
+      <option value="NY">New York</option>
+      <option value="PA">Pennsylvania</option>
+      <option value="TX">Texas</option>
+      <option value="WA">Washington</option>
+    </select>
+    <button class="clear-btn" onclick="clearFilters()">✕ Clear</button>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
 </div>
 
+<div class="no-results" id="noResults">No representatives found matching your search.</div>
+
 <!-- TIER 1 -->
-<div class="tier-section tier-1">
+<div class="tier-section tier-1" id="tier1Section">
   <div class="tier-header">
     <span class="tier-badge">Tier 1</span>
     <span class="tier-title">Slam Dunks — On Block the Bombs, not H.R. 3045</span>
@@ -275,172 +373,218 @@
   </div>
   <div class="member-grid">
 
-    <div class="member-row">
+    <div class="member-row" data-name="Rashida Tlaib" data-state="MI">
       <div>
         <div class="member-name">Rashida Tlaib</div>
-        <div class="member-district">MI-12 · Detroit</div>
+        <div class="member-meta">MI-12 · Detroit</div>
+        <div><span class="state-badge">MI</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://tlaib.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RashidaTlaib" target="_blank">𝕏 @RashidaTlaib</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">The only Palestinian-American in Congress. Her family is in the West Bank. Her absence from H.R. 3045 is the most politically inexplicable on this list — and the most powerful potential addition. <strong>Personal outreach from you as a Palestinian-American with State Dept. credentials is uniquely compelling here.</strong></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">The only Palestinian-American in Congress. Her family is in the West Bank. Her absence from H.R. 3045 is the most politically inexplicable on this list. <strong>Personal outreach from a Palestinian-American with State Dept. credentials is uniquely compelling here.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Ilhan Omar" data-state="MN">
       <div>
         <div class="member-name">Ilhan Omar</div>
-        <div class="member-district">MN-05 · Minneapolis</div>
+        <div class="member-meta">MN-05 · Minneapolis</div>
+        <div><span class="state-badge">MN</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://omar.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/IlhanMN" target="_blank">𝕏 @IlhanMN</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Minnesota connection. First Muslim woman elected to Congress, vocal on Palestinian rights. <strong>Direct constituent community leverage through Arab-American networks in Minnesota.</strong> This should be the first call.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">First Muslim woman elected to Congress, vocal on Palestinian rights. <strong>Direct constituent leverage through Arab-American networks in Minnesota. This should be the first call.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Alexandria Ocasio-Cortez AOC" data-state="NY">
       <div>
         <div class="member-name">Alexandria Ocasio-Cortez</div>
-        <div class="member-district">NY-14 · New York City</div>
+        <div class="member-meta">NY-14 · New York City</div>
+        <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://ocasio-cortez.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/AOC" target="_blank">𝕏 @AOC</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Largest social media following of any member of Congress. Being on both bills sends a signal that settler violence and Gaza accountability are linked. <strong>Platform-to-platform outreach works here — she responds to constituent pressure amplified online.</strong></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">Largest social media following of any member of Congress. <strong>Platform-to-platform outreach works here — she responds to constituent pressure amplified online.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Ayanna Pressley" data-state="MA">
       <div>
         <div class="member-name">Ayanna Pressley</div>
-        <div class="member-district">MA-07 · Boston</div>
+        <div class="member-meta">MA-07 · Boston</div>
+        <div><span class="state-badge">MA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://pressley.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/AyannaPressley" target="_blank">𝕏 @AyannaPressley</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Squad original, strong human rights record. Straightforward ask to co-sponsor the settler accountability bill alongside Block the Bombs.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">Squad original, strong human rights record. Straightforward ask to co-sponsor alongside Block the Bombs.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Pramila Jayapal" data-state="WA">
       <div>
         <div class="member-name">Pramila Jayapal</div>
-        <div class="member-district">WA-07 · Seattle</div>
+        <div class="member-meta">WA-07 · Seattle</div>
+        <div><span class="state-badge">WA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://jayapal.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/PramilaJayapal" target="_blank">𝕏 @PramilaJayapal</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
-      <div class="pitch">Progressive Caucus leader, co-leads Block the Bombs. Co-sponsoring H.R. 3045 costs her nothing politically and adds the settler sanctions dimension that Block the Bombs doesn't cover. <strong>Reach out through Progressive Caucus channels.</strong></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
+      <div class="pitch">Progressive Caucus leader, co-leads Block the Bombs. Co-sponsoring H.R. 3045 costs her nothing politically and adds the settler sanctions dimension that Block the Bombs doesn't cover.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Delia Ramirez" data-state="IL">
       <div>
         <div class="member-name">Delia Ramirez</div>
-        <div class="member-district">IL-03 · Chicago</div>
+        <div class="member-meta">IL-03 · Chicago</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://ramirez.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepDeliaCRamirez" target="_blank">𝕏 @RepDeliaCRamirez</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Leads Block the Bombs. Squad member, Progressive Caucus Vice Chair. Should have no objection to also signing onto settler-specific sanctions. One of the easier asks on this list.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">Leads Block the Bombs. Squad member, Progressive Caucus Vice Chair. One of the easier asks on this list.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Greg Casar" data-state="TX">
       <div>
         <div class="member-name">Greg Casar</div>
-        <div class="member-district">TX-35 · Austin/San Antonio</div>
+        <div class="member-meta">TX-35 · Austin/San Antonio</div>
+        <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://casar.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/GregCasar" target="_blank">𝕏 @GregCasar</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Progressive Caucus Chair. His co-sponsorship is a direct signal to the entire caucus. <strong>High-leverage addition.</strong></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">Progressive Caucus Chair. His co-sponsorship signals the entire caucus. <strong>High-leverage addition.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Summer Lee" data-state="PA">
       <div>
         <div class="member-name">Summer Lee</div>
-        <div class="member-district">PA-12 · Pittsburgh</div>
+        <div class="member-meta">PA-12 · Pittsburgh</div>
+        <div><span class="state-badge">PA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://summerlee.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepSummerLee" target="_blank">𝕏 @RepSummerLee</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span><br><span class="member-tag tag-squad">Squad</span></div>
-      <div class="pitch">Squad member, progressive record. Straightforward ask.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+        <div><span class="member-tag tag-squad">Squad</span></div>
+      </div>
+      <div class="pitch">Squad member, strong progressive record. Straightforward ask.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Jesus Chuy Garcia" data-state="IL">
       <div>
         <div class="member-name">Jesús "Chuy" Garcia</div>
-        <div class="member-district">IL-04 · Chicago</div>
+        <div class="member-meta">IL-04 · Chicago</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://chuygarcia.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepChuyGarcia" target="_blank">𝕏 @RepChuyGarcia</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
-      <div class="pitch">Strong civil rights and human rights record. The settler violence framing appeals to communities who understand state-sanctioned impunity for violence. Easy ask.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
+      <div class="pitch">Strong civil rights and human rights record. The settler violence framing resonates with communities who understand state-sanctioned impunity. Easy ask.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Jonathan Jackson" data-state="IL">
       <div>
         <div class="member-name">Jonathan Jackson</div>
-        <div class="member-district">IL-01 · Chicago</div>
+        <div class="member-meta">IL-01 · Chicago</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://jonathanjackson.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepJJackson" target="_blank">𝕏 @RepJJackson</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
-      <div class="pitch">Son of Rev. Jesse Jackson. Human rights framing is central to his brand. Should be an easy co-sponsor add.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
+      <div class="pitch">Son of Rev. Jesse Jackson. Human rights framing is central to his brand. Easy co-sponsor add.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Al Green" data-state="TX">
       <div>
         <div class="member-name">Al Green</div>
-        <div class="member-district">TX-09 · Houston</div>
+        <div class="member-meta">TX-09 · Houston</div>
+        <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://algreen.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepAlGreen" target="_blank">𝕏 @RepAlGreen</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
-      <div class="pitch">Vocal on human rights, strong civil rights record. The settler accountability framing is a natural fit.</div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
+      <div class="pitch">Vocal on human rights, strong civil rights record. Settler accountability framing is a natural fit.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Danny Davis" data-state="IL">
       <div>
         <div class="member-name">Danny Davis</div>
-        <div class="member-district">IL-07 · Chicago</div>
+        <div class="member-meta">IL-07 · Chicago</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://dannydavis.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepDannyDavis" target="_blank">𝕏 @RepDannyDavis</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
       <div class="pitch">Long-serving, human rights-oriented. Straightforward ask.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Alma Adams" data-state="NC">
       <div>
         <div class="member-name">Alma Adams</div>
-        <div class="member-district">NC-12 · Charlotte</div>
+        <div class="member-meta">NC-12 · Charlotte</div>
+        <div><span class="state-badge">NC</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://adams.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepAdams" target="_blank">𝕏 @RepAdams</a>
         </div>
       </div>
-      <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      <div>
+        <div><span class="member-tag tag-btb">Block the Bombs</span></div>
+      </div>
       <div class="pitch">On Block the Bombs, should have no issue adding settler sanctions bill.</div>
     </div>
 
@@ -448,7 +592,7 @@
 </div>
 
 <!-- TIER 2 -->
-<div class="tier-section tier-2">
+<div class="tier-section tier-2" id="tier2Section">
   <div class="tier-header">
     <span class="tier-badge">Tier 2</span>
     <span class="tier-title">Strategic Targets — High impact, requires more work</span>
@@ -456,114 +600,123 @@
   </div>
   <div class="member-grid">
 
-    <div class="member-row">
+    <div class="member-row" data-name="Hakeem Jeffries" data-state="NY">
       <div>
         <div class="member-name">Hakeem Jeffries</div>
-        <div class="member-district">NY-08 · Brooklyn · Minority Leader</div>
+        <div class="member-meta">NY-08 · Brooklyn<br>Minority Leader</div>
+        <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://jeffries.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepJeffries" target="_blank">𝕏 @RepJeffries</a>
         </div>
       </div>
       <div><span class="member-tag tag-lead">Leadership</span></div>
-      <div class="pitch">Minority Leader typically avoids co-sponsoring. However his co-sponsorship would be the single most powerful signal possible — it would move the entire caucus. <strong>A long-shot, but worth a targeted ask from major Arab-American organizations.</strong></div>
+      <div class="pitch">Minority Leader. His co-sponsorship would be the single most powerful signal possible — moving the entire caucus. <strong>Long-shot but worth a targeted ask from major Arab-American organizations.</strong></div>
     </div>
 
-    <div class="member-row">
-      <div>
-        <div class="member-name">Pete Aguilar</div>
-        <div class="member-district">CA-33 · San Bernardino · Caucus Chair</div>
-        <div class="contact-links">
-          <a class="btn btn-contact" href="https://aguilar.house.gov/contact" target="_blank">✉ Contact</a>
-          <a class="btn btn-twitter" href="https://x.com/RepPeteAguilar" target="_blank">𝕏 @RepPeteAguilar</a>
-        </div>
-      </div>
-      <div><span class="member-tag tag-lead">Leadership</span></div>
-      <div class="pitch">Same strategic neutrality as Jeffries. But Aguilar represents a majority-minority district and has been moving leftward on foreign policy. Worth an ask.</div>
-    </div>
-
-    <div class="member-row">
+    <div class="member-row" data-name="Ted Lieu" data-state="CA">
       <div>
         <div class="member-name">Ted Lieu</div>
-        <div class="member-district">CA-36 · Los Angeles · Caucus Vice Chair</div>
+        <div class="member-meta">CA-36 · Los Angeles<br>Caucus Vice Chair</div>
+        <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://lieu.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/TedLieu" target="_blank">𝕏 @TedLieu</a>
         </div>
       </div>
       <div><span class="member-tag tag-lead">Leadership</span></div>
-      <div class="pitch">More independent than Jeffries/Aguilar on foreign policy, has been critical of Israeli government actions before. <strong>Best leadership target.</strong></div>
+      <div class="pitch">More independent than Jeffries on foreign policy, has been critical of Israeli government actions before. <strong>Best leadership target.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Pete Aguilar" data-state="CA">
+      <div>
+        <div class="member-name">Pete Aguilar</div>
+        <div class="member-meta">CA-33 · San Bernardino<br>Caucus Chair</div>
+        <div><span class="state-badge">CA</span></div>
+        <div class="contact-links">
+          <a class="btn btn-contact" href="https://aguilar.house.gov/contact" target="_blank">✉ Contact</a>
+          <a class="btn btn-twitter" href="https://x.com/RepPeteAguilar" target="_blank">𝕏 @RepPeteAguilar</a>
+        </div>
+      </div>
+      <div><span class="member-tag tag-lead">Leadership</span></div>
+      <div class="pitch">Represents a majority-minority district and has been moving leftward on foreign policy. Worth a targeted ask.</div>
+    </div>
+
+    <div class="member-row" data-name="Greg Stanton" data-state="AZ">
       <div>
         <div class="member-name">Greg Stanton</div>
-        <div class="member-district">AZ-04 · Phoenix</div>
+        <div class="member-meta">AZ-04 · Phoenix</div>
+        <div><span class="state-badge">AZ</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://stanton.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepGregStanton" target="_blank">𝕏 @RepGregStanton</a>
         </div>
       </div>
       <div><span class="member-tag tag-fa">Foreign Affairs</span></div>
-      <div class="pitch">Member of the House Foreign Affairs Committee — the exact committee H.R. 3045 is referred to. His co-sponsorship carries extra procedural weight. <strong>High-value target because of his committee seat.</strong></div>
+      <div class="pitch">Member of the House Foreign Affairs Committee — the exact committee H.R. 3045 is referred to. <strong>His co-sponsorship carries extra procedural weight.</strong></div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Adelita Grijalva" data-state="AZ">
       <div>
         <div class="member-name">Adelita Grijalva</div>
-        <div class="member-district">AZ-07 · Tucson</div>
+        <div class="member-meta">AZ-07 · Tucson</div>
+        <div><span class="state-badge">AZ</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://grijalva.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/AdeGrijalvaAZ" target="_blank">𝕏 @AdeGrijalvaAZ</a>
         </div>
       </div>
       <div><span class="member-tag tag-new">Freshman</span></div>
-      <div class="pitch">Daughter of the late Raúl Grijalva, a consistent voice for Palestinian rights. Strong progressive district. <strong>Freshmen are establishing foreign policy credentials — this is a natural first ask.</strong></div>
+      <div class="pitch">Daughter of the late Raúl Grijalva, a consistent voice for Palestinian rights. Freshmen are establishing foreign policy credentials — a natural first ask.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Eric Swalwell" data-state="CA">
       <div>
         <div class="member-name">Eric Swalwell</div>
-        <div class="member-district">CA-14 · Bay Area</div>
+        <div class="member-meta">CA-14 · Bay Area</div>
+        <div><span class="state-badge">CA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://swalwell.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepSwalwell" target="_blank">𝕏 @RepSwalwell</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Moderate</span></div>
-      <div class="pitch">Vocal on accountability issues generally. The national security framing of H.R. 3045 — settler violence as a U.S. national security threat — is the right angle for him.</div>
+      <div class="pitch">Vocal on accountability issues. The national security framing of H.R. 3045 — settler violence as a U.S. national security threat — is the right angle.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Lauren Underwood" data-state="IL">
       <div>
         <div class="member-name">Lauren Underwood</div>
-        <div class="member-district">IL-14 · Chicago suburbs</div>
+        <div class="member-meta">IL-14 · Chicago suburbs</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://underwood.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepUnderwood" target="_blank">𝕏 @RepUnderwood</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">Moderate from a competitive district. The settler violence framing is more defensible for her than a broad Israel bill. Not a natural yes but worth asking with the national security angle.</div>
+      <div class="pitch">Moderate from a competitive district. The settler violence framing is more defensible for her than a broad Israel bill. Worth the ask with the national security angle.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Christian Menefee" data-state="TX">
       <div>
         <div class="member-name">Christian Menefee</div>
-        <div class="member-district">TX-18 · Houston</div>
+        <div class="member-meta">TX-18 · Houston</div>
+        <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://menefee.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepMenefee" target="_blank">𝕏 @RepMenefee</a>
         </div>
       </div>
       <div><span class="member-tag tag-new">Freshman</span></div>
-      <div class="pitch">Just elected January 2026 in a special election. New members are the most persuadable — they haven't yet established a rigid position on Israel-Palestine and are open to staking out territory early.</div>
+      <div class="pitch">Just elected January 2026. New members haven't yet established rigid positions on Israel-Palestine — most open to early co-sponsorships.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Shomari Figures" data-state="AL">
       <div>
         <div class="member-name">Shomari Figures</div>
-        <div class="member-district">AL-02 · Mobile</div>
+        <div class="member-meta">AL-02 · Mobile</div>
+        <div><span class="state-badge">AL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://figures.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepFigures" target="_blank">𝕏 @RepFigures</a>
@@ -577,7 +730,7 @@
 </div>
 
 <!-- TIER 3 -->
-<div class="tier-section tier-3">
+<div class="tier-section tier-3" id="tier3Section">
   <div class="tier-header">
     <span class="tier-badge">Tier 3</span>
     <span class="tier-title">Possible but Harder — Swing/moderate Democrats</span>
@@ -585,63 +738,67 @@
   </div>
   <div class="member-grid">
 
-    <div class="member-row">
-      <div>
-        <div class="member-name">Josh Harder</div>
-        <div class="member-district">CA-09 · Central Valley</div>
-        <div class="contact-links">
-          <a class="btn btn-contact" href="https://harder.house.gov/contact" target="_blank">✉ Contact</a>
-          <a class="btn btn-twitter" href="https://x.com/RepJoshHarder" target="_blank">𝕏 @RepJoshHarder</a>
-        </div>
-      </div>
-      <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">Competitive seat, moderate positioning. The national security and two-state solution framing is the only angle that might work. The bill's "U.S. national security" language was designed for exactly these members.</div>
-    </div>
-
-    <div class="member-row">
-      <div>
-        <div class="member-name">Adam Gray</div>
-        <div class="member-district">CA-13 · Merced</div>
-        <div class="contact-links">
-          <a class="btn btn-contact" href="https://adamgray.house.gov/contact" target="_blank">✉ Contact</a>
-          <a class="btn btn-twitter" href="https://x.com/RepAdamGray" target="_blank">𝕏 @RepAdamGray</a>
-        </div>
-      </div>
-      <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">Very moderate, competitive district. Same framing as Harder. Tough ask but possible if constituent-level pressure can be generated in his district.</div>
-    </div>
-
-    <div class="member-row">
+    <div class="member-row" data-name="Marie Gluesenkamp Perez" data-state="WA">
       <div>
         <div class="member-name">Marie Gluesenkamp Perez</div>
-        <div class="member-district">WA-03 · Southwest Washington</div>
+        <div class="member-meta">WA-03 · SW Washington</div>
+        <div><span class="state-badge">WA</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://gluesenkampperez.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepMGP" target="_blank">𝕏 @RepMGP</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Swing District</span></div>
-      <div class="pitch">One of the most competitive Democratic seats. Independent-minded, not AIPAC-aligned. The "U.S. citizens killed by settlers" angle is your strongest argument with members like her.</div>
+      <div class="pitch">One of the most competitive Democratic seats. Independent-minded, not AIPAC-aligned. The "U.S. citizens killed by settlers" angle is your strongest argument for members like her.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Josh Harder" data-state="CA">
+      <div>
+        <div class="member-name">Josh Harder</div>
+        <div class="member-meta">CA-09 · Central Valley</div>
+        <div><span class="state-badge">CA</span></div>
+        <div class="contact-links">
+          <a class="btn btn-contact" href="https://harder.house.gov/contact" target="_blank">✉ Contact</a>
+          <a class="btn btn-twitter" href="https://x.com/RepJoshHarder" target="_blank">𝕏 @RepJoshHarder</a>
+        </div>
+      </div>
+      <div><span class="member-tag tag-swing">Swing District</span></div>
+      <div class="pitch">Competitive seat, moderate positioning. National security and two-state solution framing is the only viable angle for members like him.</div>
+    </div>
+
+    <div class="member-row" data-name="Adam Gray" data-state="CA">
+      <div>
+        <div class="member-name">Adam Gray</div>
+        <div class="member-meta">CA-13 · Merced</div>
+        <div><span class="state-badge">CA</span></div>
+        <div class="contact-links">
+          <a class="btn btn-contact" href="https://adamgray.house.gov/contact" target="_blank">✉ Contact</a>
+          <a class="btn btn-twitter" href="https://x.com/RepAdamGray" target="_blank">𝕏 @RepAdamGray</a>
+        </div>
+      </div>
+      <div><span class="member-tag tag-swing">Swing District</span></div>
+      <div class="pitch">Very moderate, competitive district. Tough ask but possible with constituent-level pressure in his district.</div>
+    </div>
+
+    <div class="member-row" data-name="Frank Pallone" data-state="NJ">
       <div>
         <div class="member-name">Frank Pallone</div>
-        <div class="member-district">NJ-06 · New Jersey</div>
+        <div class="member-meta">NJ-06 · New Jersey</div>
+        <div><span class="state-badge">NJ</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://pallone.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/FrankPallone" target="_blank">𝕏 @FrankPallone</a>
         </div>
       </div>
       <div><span class="member-tag tag-swing">Moderate</span></div>
-      <div class="pitch">Long-serving, not AIPAC-hardline. Has occasionally broken from party orthodoxy. Worth an exploratory contact but don't invest heavy resources here.</div>
+      <div class="pitch">Long-serving, not AIPAC-hardline. Has occasionally broken from party orthodoxy. Worth an exploratory contact.</div>
     </div>
 
   </div>
 </div>
 
 <!-- TIER 4 -->
-<div class="tier-section tier-4">
+<div class="tier-section tier-4" id="tier4Section">
   <div class="tier-header">
     <span class="tier-badge">Tier 4</span>
     <span class="tier-title">Do Not Pursue — AIPAC-aligned Democrats</span>
@@ -649,23 +806,25 @@
   </div>
   <div class="member-grid">
 
-    <div class="member-row">
+    <div class="member-row" data-name="Josh Gottheimer" data-state="NJ">
       <div>
         <div class="member-name">Josh Gottheimer</div>
-        <div class="member-district">NJ-05 · New Jersey</div>
+        <div class="member-meta">NJ-05 · New Jersey</div>
+        <div><span class="state-badge">NJ</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://gottheimer.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepGottheimer" target="_blank">𝕏 @RepGottheimer</a>
         </div>
       </div>
       <div><span class="member-tag tag-aipac">AIPAC-aligned</span></div>
-      <div class="pitch">One of the most vocal pro-Israel Democrats in Congress. Will not co-sponsor under any circumstances. Engaging him publicly could backfire and generate negative coverage.</div>
+      <div class="pitch">One of the most vocal pro-Israel Democrats. Will not co-sponsor. Engaging publicly could backfire.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Brad Schneider" data-state="IL">
       <div>
         <div class="member-name">Brad Schneider</div>
-        <div class="member-district">IL-10 · Chicago suburbs</div>
+        <div class="member-meta">IL-10 · Chicago suburbs</div>
+        <div><span class="state-badge">IL</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://schneider.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepSchneider" target="_blank">𝕏 @RepSchneider</a>
@@ -675,10 +834,11 @@
       <div class="pitch">Voted to censure Tlaib. Top AIPAC recipient. Not a viable target.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Ritchie Torres" data-state="NY">
       <div>
         <div class="member-name">Ritchie Torres</div>
-        <div class="member-district">NY-15 · Bronx</div>
+        <div class="member-meta">NY-15 · Bronx</div>
+        <div><span class="state-badge">NY</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://ritchietorres.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepRitchie" target="_blank">𝕏 @RepRitchie</a>
@@ -688,36 +848,25 @@
       <div class="pitch">One of the most aggressive pro-Netanyahu Democrats. No path to co-sponsorship.</div>
     </div>
 
-    <div class="member-row">
-      <div>
-        <div class="member-name">Donald Norcross</div>
-        <div class="member-district">NJ-01 · South Jersey</div>
-        <div class="contact-links">
-          <a class="btn btn-contact" href="https://norcross.house.gov/contact" target="_blank">✉ Contact</a>
-          <a class="btn btn-twitter" href="https://x.com/RepNorcross" target="_blank">𝕏 @RepNorcross</a>
-        </div>
-      </div>
-      <div><span class="member-tag tag-aipac">AIPAC-aligned</span></div>
-      <div class="pitch">Consistent AIPAC vote. Not a viable target.</div>
-    </div>
-
-    <div class="member-row">
+    <div class="member-row" data-name="Henry Cuellar" data-state="TX">
       <div>
         <div class="member-name">Henry Cuellar</div>
-        <div class="member-district">TX-28 · Laredo</div>
+        <div class="member-meta">TX-28 · Laredo</div>
+        <div><span class="state-badge">TX</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://cuellar.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepCuellar" target="_blank">𝕏 @RepCuellar</a>
         </div>
       </div>
       <div><span class="member-tag tag-aipac">Conservative Dem</span></div>
-      <div class="pitch">One of the most conservative Democrats in the caucus. Not aligned on this issue.</div>
+      <div class="pitch">One of the most conservative Democrats. Not aligned on this issue.</div>
     </div>
 
-    <div class="member-row">
+    <div class="member-row" data-name="Jared Golden" data-state="ME">
       <div>
         <div class="member-name">Jared Golden</div>
-        <div class="member-district">ME-02 · Rural Maine</div>
+        <div class="member-meta">ME-02 · Rural Maine</div>
+        <div><span class="state-badge">ME</span></div>
         <div class="contact-links">
           <a class="btn btn-contact" href="https://golden.house.gov/contact" target="_blank">✉ Contact</a>
           <a class="btn btn-twitter" href="https://x.com/RepJaredGolden" target="_blank">𝕏 @RepJaredGolden</a>
@@ -731,10 +880,56 @@
 </div>
 
 <div class="footer-note">
-  <strong>How to use this list:</strong> Start immediately with Tier 1 — every name there is already publicly committed to Palestinian accountability through Block the Bombs. The ask is simply "add H.R. 3045 too." For Ilhan Omar, direct constituent community leverage through Minnesota's Arab-American network is the strongest lever. For Rashida Tlaib, a personal outreach from a Palestinian-American with a State Department track record makes you a uniquely credible messenger. Reach Tier 2 through formal constituent and organizational channels. Do not spend platform capital on Tier 4.
-  <br><br>
-  <strong>Note:</strong> This list is based on cross-referencing the 130 H.R. 3045 co-sponsors with the full House Democratic caucus as of March 2026. Always verify current co-sponsor status at <a href="https://www.congress.gov/bill/119th-congress/house-bill/3045/cosponsors" target="_blank" style="color: var(--accent2);">congress.gov</a> before outreach.
+  <strong>How to use this list:</strong> Start with Tier 1 — every member is already publicly committed to Palestinian accountability through Block the Bombs. The ask is simply "add H.R. 3045 too." Use the search bar above to find representatives by state or name. Always verify current co-sponsor status at <a href="https://www.congress.gov/bill/119th-congress/house-bill/3045/cosponsors" target="_blank">congress.gov</a> before outreach.
 </div>
+
+<script>
+function filterMembers() {
+  const nameQuery = document.getElementById('nameSearch').value.toLowerCase().trim();
+  const stateQuery = document.getElementById('stateFilter').value.toUpperCase();
+  const rows = document.querySelectorAll('.member-row');
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+    const name = (row.getAttribute('data-name') || '').toLowerCase();
+    const state = (row.getAttribute('data-state') || '').toUpperCase();
+    const nameMatch = !nameQuery || name.includes(nameQuery);
+    const stateMatch = !stateQuery || state === stateQuery;
+
+    if (nameMatch && stateMatch) {
+      row.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      row.classList.add('hidden');
+    }
+  });
+
+  // Update tier section visibility
+  ['tier1Section', 'tier2Section', 'tier3Section', 'tier4Section'].forEach(id => {
+    const section = document.getElementById(id);
+    const visibleRows = section.querySelectorAll('.member-row:not(.hidden)');
+    section.style.display = visibleRows.length === 0 ? 'none' : 'block';
+  });
+
+  // Show/hide no results message
+  const noResults = document.getElementById('noResults');
+  noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+
+  // Update count
+  const countEl = document.getElementById('resultsCount');
+  if (nameQuery || stateQuery) {
+    countEl.innerHTML = `Showing <span>${visibleCount}</span> of <span>${rows.length}</span> representatives`;
+  } else {
+    countEl.innerHTML = '';
+  }
+}
+
+function clearFilters() {
+  document.getElementById('nameSearch').value = '';
+  document.getElementById('stateFilter').value = '';
+  filterMembers();
+}
+</script>
 
 </body>
 </html>
